@@ -2,6 +2,7 @@ package me.mars.maple.renderer.elem
 
 import arc.math.Mathf
 import arc.scene.Element
+import arc.scene.ui.layout.Scl.scl
 import arc.util.Align
 import me.mars.maple.schema.modifier.Fill
 import me.mars.maple.schema.modifier.Padding
@@ -53,10 +54,10 @@ fun LayoutCell.applyAlign(modifier: me.mars.maple.schema.modifier.Align) {
 fun LayoutCell.applySizeIn(modifier: SizeIn) {
     require(modifier.minWidth <= modifier.maxWidth) { "minWidth must be <= maxWidth" }
     require(modifier.minHeight <= modifier.maxHeight) { "minHeight must be <= maxHeight" }
-    forceMinWidth = modifier.minWidth
-    forceMinHeight = modifier.minHeight
-    forceMaxWidth = modifier.maxWidth
-    forceMaxHeight = modifier.maxHeight
+    forceMinWidth = scl(modifier.minWidth)
+    forceMinHeight = scl(modifier.minHeight)
+    forceMaxWidth = scl(modifier.maxWidth)
+    forceMaxHeight = scl(modifier.maxHeight)
 }
 
 fun LayoutCell.applyFill(modifier: Fill) {
