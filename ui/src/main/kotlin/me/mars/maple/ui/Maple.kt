@@ -1,3 +1,5 @@
+@file:Suppress("", "")
+
 package me.mars.maple.ui
 
 import androidx.compose.runtime.BroadcastFrameClock
@@ -8,6 +10,7 @@ import app.cash.redwood.ui.OnBackPressedCallback
 import app.cash.redwood.ui.OnBackPressedDispatcher
 import app.cash.redwood.ui.UiConfiguration
 import app.cash.redwood.widget.WidgetSystem
+import arc.Core
 import arc.Events
 import arc.scene.Element
 import arc.struct.ObjectMap
@@ -15,6 +18,8 @@ import arc.struct.Seq
 import arc.util.Reflect
 import arc.util.Time
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import me.mars.maple.renderer.elem.Box
@@ -87,3 +92,5 @@ class MapleUI(val root: Box, val widgetSystem: WidgetSystem<Element>) {
         listeners.remove(updateListener)
     }
 }
+@Suppress("unused", "UnusedReceiverParameter")
+val Dispatchers.ArcExecutor get() = Core.executor.asCoroutineDispatcher()
