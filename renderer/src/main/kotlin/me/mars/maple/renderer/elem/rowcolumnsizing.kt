@@ -36,7 +36,7 @@ fun sizeMainAxis(
             val cell = cells[i]
             cellSizes.incr(i, -totalRequiredShrink * (cell.cellPrefSize() - cell.cellMinsize())/totalShrinkable)
         }
-        return minSize
+        return curSize
     } else {
         // We have extra free space, we can distribute extra space to weighted cells.
         val totalExpandable = curSize - prefSize
